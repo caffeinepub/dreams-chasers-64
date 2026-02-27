@@ -1,0 +1,288 @@
+@import url("https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Raleway:wght@300;400;500;600;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 0.75rem;
+
+    /* Dark navy luxury theme - OKLCH raw L C H values */
+    --background: 0.10 0.025 255;
+    --foreground: 0.95 0.01 85;
+    --card: 0.13 0.03 255;
+    --card-foreground: 0.95 0.01 85;
+    --popover: 0.15 0.03 255;
+    --popover-foreground: 0.95 0.01 85;
+
+    /* Gold primary */
+    --primary: 0.75 0.12 80;
+    --primary-foreground: 0.10 0.025 255;
+
+    --secondary: 0.18 0.04 255;
+    --secondary-foreground: 0.85 0.01 85;
+
+    --muted: 0.16 0.03 255;
+    --muted-foreground: 0.55 0.04 255;
+
+    --accent: 0.72 0.14 78;
+    --accent-foreground: 0.10 0.025 255;
+
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+
+    --border: 0.25 0.05 255;
+    --input: 0.18 0.04 255;
+    --ring: 0.75 0.12 80;
+
+    --chart-1: 0.75 0.12 80;
+    --chart-2: 0.65 0.15 180;
+    --chart-3: 0.55 0.12 270;
+    --chart-4: 0.80 0.10 60;
+    --chart-5: 0.70 0.18 30;
+
+    --sidebar: 0.12 0.03 255;
+    --sidebar-foreground: 0.95 0.01 85;
+    --sidebar-primary: 0.75 0.12 80;
+    --sidebar-primary-foreground: 0.10 0.025 255;
+    --sidebar-accent: 0.18 0.04 255;
+    --sidebar-accent-foreground: 0.85 0.01 85;
+    --sidebar-border: 0.25 0.05 255;
+    --sidebar-ring: 0.75 0.12 80;
+
+    /* Custom brand tokens */
+    --gold-bright: 0.82 0.15 80;
+    --gold-dim: 0.60 0.10 78;
+    --navy-deep: 0.08 0.03 255;
+    --navy-mid: 0.13 0.04 255;
+    --glass-bg: 0.15 0.03 255;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Raleway", sans-serif;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: "Cinzel", serif;
+  }
+}
+
+@layer utilities {
+  /* Gold gradient text */
+  .text-gold-gradient {
+    background: linear-gradient(135deg, oklch(0.82 0.15 80), oklch(0.95 0.18 85), oklch(0.70 0.12 75));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Shimmer animation on gold text */
+  .text-gold-shimmer {
+    background: linear-gradient(
+      90deg,
+      oklch(0.70 0.12 78) 0%,
+      oklch(0.95 0.18 85) 30%,
+      oklch(0.82 0.15 80) 60%,
+      oklch(0.95 0.18 85) 80%,
+      oklch(0.70 0.12 78) 100%
+    );
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: shimmer 4s linear infinite;
+  }
+
+  /* Glassmorphism card */
+  .glass-card {
+    background: rgba(255, 255, 255, 0.04);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .glass-card-gold {
+    background: rgba(201, 168, 76, 0.06);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(201, 168, 76, 0.2);
+  }
+
+  /* Gold border glow */
+  .gold-glow {
+    box-shadow: 0 0 20px rgba(201, 168, 76, 0.15), 0 0 60px rgba(201, 168, 76, 0.05);
+  }
+
+  .gold-glow-strong {
+    box-shadow: 0 0 30px rgba(201, 168, 76, 0.3), 0 0 80px rgba(201, 168, 76, 0.1);
+  }
+
+  /* Gold gradient button */
+  .btn-gold {
+    background: linear-gradient(135deg, oklch(0.70 0.12 78), oklch(0.82 0.15 80), oklch(0.72 0.14 82));
+    color: oklch(0.08 0.02 255);
+    font-family: "Cinzel", serif;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn-gold::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    transition: left 0.5s ease;
+  }
+
+  .btn-gold:hover::before {
+    left: 100%;
+  }
+
+  .btn-gold:hover {
+    box-shadow: 0 8px 30px rgba(201, 168, 76, 0.4);
+    transform: translateY(-2px);
+  }
+
+  /* Fade-in + slide-up */
+  .animate-fade-up {
+    animation: fadeUp 0.7s ease forwards;
+    opacity: 0;
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.8s ease forwards;
+    opacity: 0;
+  }
+
+  .delay-100 { animation-delay: 0.1s; }
+  .delay-200 { animation-delay: 0.2s; }
+  .delay-300 { animation-delay: 0.3s; }
+  .delay-400 { animation-delay: 0.4s; }
+  .delay-500 { animation-delay: 0.5s; }
+  .delay-600 { animation-delay: 0.6s; }
+  .delay-700 { animation-delay: 0.7s; }
+  .delay-800 { animation-delay: 0.8s; }
+
+  /* Star particles */
+  .star {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.6);
+    animation: twinkle var(--duration, 3s) ease-in-out infinite;
+    animation-delay: var(--delay, 0s);
+  }
+
+  /* Progress bar gold */
+  .progress-gold {
+    background: linear-gradient(90deg, oklch(0.70 0.12 78), oklch(0.90 0.18 85), oklch(0.72 0.14 82));
+    position: relative;
+    overflow: hidden;
+  }
+
+  .progress-gold::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+    animation: shimmer 2s linear infinite;
+  }
+}
+
+/* Keyframe animations */
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.2; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-12px); }
+}
+
+@keyframes pulse-gold {
+  0%, 100% { box-shadow: 0 0 20px rgba(201, 168, 76, 0.2); }
+  50% { box-shadow: 0 0 40px rgba(201, 168, 76, 0.5); }
+}
+
+@keyframes rotateBorder {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes progressFill {
+  from { width: 0%; }
+}
+
+.animate-float {
+  animation: float 5s ease-in-out infinite;
+}
+
+.animate-pulse-gold {
+  animation: pulse-gold 2s ease-in-out infinite;
+}
+
+/* Navbar glassmorphism */
+.navbar-glass {
+  background: rgba(10, 15, 46, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(201, 168, 76, 0.15);
+}
+
+/* Disable user selection on video containers */
+.video-container {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: oklch(0.10 0.025 255);
+}
+::-webkit-scrollbar-thumb {
+  background: oklch(0.70 0.12 78);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: oklch(0.82 0.15 80);
+}
